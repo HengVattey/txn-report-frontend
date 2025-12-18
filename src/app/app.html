@@ -1,0 +1,8 @@
+
+
+
+<app-sidebar  *ngIf="authService.isLoggedIn()"></app-sidebar>
+<router-outlet/>
+<app-footer  *ngIf="authService.isLoggedIn()"></app-footer>
+
+

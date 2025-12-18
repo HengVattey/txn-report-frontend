@@ -1,0 +1,26 @@
+@import "primeicons/primeicons.css";
+.btn-cus{
+  background-color: #222a77 !important;
+}
+.custom-progress{
+  background-color: #222a77 !important; /* Green */
+}
+.onEachRow:hover{
+  font-weight: bold;
+  color: rgb(59, 90, 148); 
+  transform: scale(00.8s);
+}
+.cusImage{
+     width: 22.0rem !important;
+}
+.active{
+
+color: #222a77 !important;
+
+}
+.text-cus{
+  color:#222a77 !important ;
+}
+.text-cus:hover{
+  color:#6e7291 !important ;
+}

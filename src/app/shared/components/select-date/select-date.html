@@ -1,0 +1,30 @@
+<div class=" container-fluid  w-50 ">
+         <div class="row align-items-center">
+            <div class="col-5">
+                <label for="startDate" class="form-label">Start Date</label>
+                <p-datepicker 
+                    [(ngModel)]="startDate" 
+                    (onSelect)="onStartDateSelect($event)" 
+                    [showIcon]="true" 
+                    inputId="startDate"
+                    styleClass="w-100"
+                />
+                <!-- <p> {{startDate}} </p> -->
+            </div>
+            <div class="col-5">
+                <label for="endDate" class="form-label">End Date</label>
+                <p-datepicker 
+                    [(ngModel)]="endDate" 
+                    [minDate]="minEndDate" 
+                    [maxDate]="maxEndDate"
+                    (onSelect)="onEndDateSelect($event)"
+                    [showIcon]="true" 
+                    [disabled]="!startDate"
+                    inputId="endDate"
+                    styleClass="w-100"
+                />
+                <!-- <p> {{endDate}} </p> -->
+            </div>
+        </div>
+       </div>
+

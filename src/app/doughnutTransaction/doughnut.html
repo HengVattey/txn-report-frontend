@@ -1,0 +1,330 @@
+    <div class="container-fluid text-white">
+      <!-- Select Date -->
+    <div class="container-fluid d-flex justify-content-start align-content-start bg-imp rounded  ">
+       <div class=" container-fluid  w ">
+         <div class="row  align-items-center">
+          <app-select-date
+  [startDate]="startDate"
+  [endDate]="endDate"
+  (startDateChange)="startDate = $event"
+  (endDateChange)="endDate = $event; onEndDateSelect()"
+/>
+
+        </div>
+       </div>
+    </div>
+      
+      <div class=" container-fluid mt-5  card" *ngIf="loading">
+    <p-progressbar mode="indeterminate" [style]="{'height': '6px' }"    />
+</div>
+      
+    <div class="row mt-3">
+        <div class="col-3 mt-4">
+           <!-- Doughnut -->
+            <div id="GFG">
+                <div style="width:90%;">
+                    <div *ngIf="chartData;">
+                        <p-chart type="doughnut"
+                                 [data]="chartData"
+                                 [options]="chartOptions">
+                        </p-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-9">
+          <div class="container-fluid">
+    <div class="container">
+        <div class="row mt-4">
+        <!-- SUCCESS TABLE -->
+        <div class="col-6">
+            <div class="card">
+                <div class="card-header bg-imp text-white">
+                    Successful Transactions ({{ countSuc }})
+                </div>
+                <p-table  
+                 styleClass="p-datatable-sm"
+                 #dt
+                 [value]="contentSuccess" 
+                 [scrollable]="true" 
+                 scrollHeight="40vh">
+            <ng-template pTemplate="header">
+    <tr>
+      <th>ID</th>
+      <th>FlEXCUBE</th>
+      <th>AMOUNT</th>
+      <th>DETAILS </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-content>
+    <tr>
+      <td>{{ content.id }}</td>
+      <td>{{ content.fccRef }}</td>
+      <td>{{content.transactionAmount}} </td>
+      <td>
+        <span>
+          <div>
+     <button class="btn btn-cus btn-sm text-white" (click)="showPhaseDetails(content)" >
+            Details 
+            </button>
+            <p-dialog
+              [(visible)]="visible"
+              [style]="{ width: '50rem' }"
+            >
+              <div class="container">  
+            
+                 <div *ngFor="let phases of transactionPhases">
+                  <div >
+                    <div class="">
+                      <p class="d-inline-block mt-1 align-items-center p-1 mb-1  fw-semibold text-success-emphasis bg-success-subtle border border-success-subtle rounded-2">
+                        {{phases.phaseRemark}} : <span>
+                            @if (phases.resCode==='SUC') {
+                        <span>  Successfully  </span>
+                        <br>
+                          <b style="color: rgb(46, 179, 79) !important;" ><p> {{ phases.exception }} </p></b>
+                      }
+                      @else {
+                        <span class="text-danger">  Error </span>
+                        <br>
+                         <b ><code> {{ phases.exception }} </code></b>
+                      }
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              <div class=" mt-1 w-50" >
+
+          <div style="height: 3vh;"></div>
+          <div class="row onEachRow">
+            <div class="col-6"  > Type </div>
+            <div class="col-6 d-flex justify-end">{{ eachContentSUC?.txnType }} </div>
+          </div>
+          <hr class="w-75">
+              <div class="row onEachRow"  >
+            <div class="col-6" > Created At </div>
+            <div class="col-6 d-flex justify-end"> {{ eachContentSUC?.createdAt }} </div>
+        </div> 
+        <hr class="w-auto">
+                 <div class="row onEachRow"  >
+            <div class="col-6" > Transaction Amount </div>
+            <div class="col-6 d-flex justify-end"> {{ eachContentSUC?.transactionAmount }} </div>
+        </div>
+               <hr class="w-auto">
+               <div class="row onEachRow"  >
+            <div class="col-6" >Transfer Type </div>
+            <div class="col-6 d-flex justify-end">  @if(eachContentSUC?.transferType){
+                 KHQR
+                  }@else {
+             {{ content?.transferType }}
+                  } </div> 
+        </div>
+        <hr class="w-auto">
+          </div> 
+                 <div class="container-fluid d-flex justify-content-between "> 
+                  <div
+                    class="card border-secondary mb-3 "
+                    style="max-width: 20rem; "
+                  >
+                    <div class="card-header"  >Sender</div>
+                    <div class="card-body">
+                      <p class="card-text"  >
+                        <b>Bank Code :</b> {{ eachContentSUC?.srcBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ eachContentSUC?.srcAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ eachContentSUC?.srcAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name:</b>{{ eachContentSUC?.srcAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="card border-secondary mb-3"
+                    style="max-width: 20rem"
+                  >
+                    <div class="card-header">Receiver</div>
+                    <div class="card-body">
+                      <p class="card-text">
+                        <b>Bank Code :</b> {{ eachContentSUC?.destBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ eachContentSUC?.destAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ eachContentSUC?.destAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name:</b>{{ content?.destAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  </div>
+              </div>
+            </p-dialog>
+          </div>
+        </span>
+      </td>
+    </tr>
+  </ng-template>
+                </p-table>
+                <p-paginator
+                    [rows]="pageSize"
+                    [totalRecords]="countSuc"
+                    [first]="page*pageSize"
+                    (onPageChange)="onPageChangeSuc($event)">
+                </p-paginator>
+            </div>
+        </div>
+        <!-- ERROR TABLE -->
+        <div class="col-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    Error Transactions ({{ countErr }})
+                </div>
+                <p-table  
+                 styleClass="p-datatable-sm"
+                 #dt
+                 [value]="contentError" 
+                 [scrollable]="true" 
+                 scrollHeight="40vh">
+            <ng-template pTemplate="header">
+    <tr>
+      <th>ID</th>
+      <th>XREF</th>
+      <th>AMOUNT</th>
+      <th>DETAILS </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-content>
+    <tr>
+      <td>{{ content.id }}</td>
+      <td>{{ content.xref }}     </td>
+      <td> {{content.transactionAmount}} </td>
+      <td>
+        <span>
+          <div>
+     <button class="btn btn-danger btn-sm text-white" (click)="showPhaseDetails(content)" >
+            Details 
+            </button>
+            <p-dialog
+              [(visible)]="visible"
+              [style]="{ width: '50rem' }"
+            >
+              <div class="container">  
+                 <div *ngFor="let phases of transactionPhases">
+                  <div >
+                    <div class="">
+                      <p class="d-inline-block mt-1 align-items-center p-1 mb-1  fw-semibold text-success-emphasis bg-success-subtle border border-success-subtle rounded-2">
+                        {{phases.phaseRemark}} : <span>
+                            @if (phases.resCode==='SUC') {
+                        <span>  Successfully  </span>
+                        <br>
+                          <b style="color: rgb(46, 179, 79) !important;" ><p> {{ phases.exception }} </p></b>
+                      }
+                      @else {
+                        <span class="text-danger">  Error </span>
+                        <br>
+                         <b ><code> {{ phases.exception }} </code></b>
+                      }
+                        </span>
+                      </p>
+                    </div>
+                
+                  </div>
+                
+                </div>
+           <div class=" mt-1 w-50" >
+          <div style="height: 3vh;"></div>
+          <div class="row onEachRow">
+            <div class="col-6"  > Type </div>
+            <div class="col-6 d-flex justify-end">{{ eachContentERR?.txnType }} </div>  
+          </div>
+          <hr class="w-75">
+              <div class="row onEachRow"  >
+            <div class="col-6" > Created At </div>
+            <div class="col-6 d-flex justify-end"> {{ eachContentERR?.createdAt }} </div>
+        </div> 
+        <hr class="w-auto">
+                 <div class="row onEachRow"  >
+            <div class="col-6" > Transaction Amount </div>
+            <div class="col-6 d-flex justify-end"> {{ eachContentERR?.transactionAmount }} </div>
+        </div>
+               <hr class="w-auto">
+               <div class="row onEachRow"  >
+            <div class="col-6" >Transfer Type </div>
+            <div class="col-6 d-flex justify-end">  @if(eachContentERR?.transferType){
+                 KHQR
+                  }@else {
+             {{ eachContentERR?.transferType }}
+                  } </div> 
+        </div>
+        <hr  class="w-auto" >
+          </div> 
+                 <div class="container-fluid d-flex justify-content-between "> 
+                  <div
+                    class="card border-secondary mb-3 "
+                    style="max-width: 20rem; "
+                  >
+                    <div class="card-header"  >Sender</div>
+                    <div class="card-body">
+                      <p class="card-text"  >
+                        <b>Bank Code :</b> {{ eachContentERR?.srcBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ eachContentERR?.srcAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ eachContentERR?.srcAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name :</b>{{ eachContentERR?.srcAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="card border-secondary mb-3"
+                    style="max-width: 20rem"
+                  >
+                    <div class="card-header">Receiver</div>
+                    <div class="card-body">
+                      <p class="card-text">
+                        <b>Bank Code :</b> {{ eachContentERR?.destBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ eachContentERR?.destAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ eachContentERR?.destAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name :</b>{{ eachContentERR?.destAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  </div>
+              </div>
+            </p-dialog>
+          </div>
+        </span>
+      </td>
+    </tr>
+  </ng-template>
+                </p-table>
+                <p-paginator
+                    [rows]="pageSize"
+                    [totalRecords]="countErr"
+                    [first]="page*pageSize"
+                    (onPageChange)="onPageChangeErr($event)">
+                </p-paginator>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+</div>
+</div>

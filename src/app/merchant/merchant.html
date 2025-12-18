@@ -1,0 +1,186 @@
+
+
+<app-select-date
+  [startDate]="startDate"
+  [endDate]="endDate"
+  (startDateChange)="startDate = $event"
+  (endDateChange)="endDate = $event; onDateRangeSelected()"
+/>
+
+<div class="container-25 border border-2 gap-3  d-flex justify-content-around ">
+<div class="row">
+<div class="col-5">
+ Total 
+</div>
+<div class="col-7">  
+:  {{totalRecords}}
+
+</div>
+</div>
+</div>
+<div class="card" *ngIf="loadings">
+    <p-progressbar mode="indeterminate" [style]="{'height': '6px'}" />
+</div>
+
+<p-table
+[value]="content"
+[paginator]="false"
+[rows]="pageSize"
+[scrollable]="true"
+scrollHeight="50vh"
+showGridlines
+styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>ID</th>
+      <th>XREF</th>
+      <th>FlEXCUBE REF</th>
+      <th>HASH</th>
+      <th>PHASES</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-content>
+<tr>
+
+    <td>{{ content.id }}</td>
+    <td>{{ content.xref }}</td>
+    <td>{{ content.fccRef }}</td>
+    <td>{{ content.txnHash }}</td>
+    <td>
+        <span>
+              <button class="btn btn-cus btn-sm text-white" (click)="showPhaseDetails(content)">
+            Details 
+            </button>  
+           
+          <p-dialog
+              [(visible)]="visible"
+              [modal]="true"
+              [style]="{ width: '50rem' }"
+            >
+              <div class="container">
+                   <div *ngFor="let phases of transactionPhases">
+                  <div >
+                    <div class="">
+                      <p class="d-inline-block mt-1 align-items-center p-1 mb-1  fw-semibold text-success-emphasis bg-success-subtle border border-success-subtle rounded-2">
+                        {{phases.phaseRemark}} : <span>
+                            @if (phases.resCode==='SUC') {
+                        <span>  Successfully  </span>
+                        <br>
+                          <b style="color: rgb(46, 179, 79) !important;" ><p> {{ phases.exception }} </p></b>
+                      }
+                      @else {
+                        <span class="text-danger">  Error </span>
+                        <br>
+                         <b ><code> {{ phases.exception }} </code></b>
+                      }
+                        </span>
+                      </p>
+                    </div>
+        
+                  </div>
+                
+                </div>
+                <div class=" mt-1 w-50" >
+             
+          <div style="height: 3vh;"></div>
+          <div class="row onEachRow">
+            <div class="col-6"  > Type </div>
+            <div class="col-6 d-flex justify-end">{{ content.txnType }}</div>
+            
+          </div>
+          <hr class="w-75">
+              <div class="row onEachRow"  >
+            <div class="col-6" > Created At </div>
+            <div class="col-6 d-flex justify-end"> {{ content.createdAt }} </div>
+        </div> 
+        <hr class="w-auto">
+                 <div class="row onEachRow"  >
+            <div class="col-6" > Transaction Amount </div>
+            <div class="col-6 d-flex justify-end"> {{ content.transactionAmount }} </div>
+        </div>
+               <hr class="w-auto">
+               <div class="row onEachRow"  >
+            <div class="col-6" >Transfer Type </div>
+            <div class="col-6 d-flex justify-end">  @if(content.transferType=='Q'){
+                 KHQR
+                  }@else {
+             {{ content.transferType }}
+                  } </div>       
+        </div>
+        <hr class="w-auto">
+          </div> 
+                
+  <div class="container-fluid d-flex justify-content-between "> 
+                  <div
+                    class="card border-secondary mb-3 "
+                    style="max-width: 20rem; "
+                  >
+                    <div class="card-header"  >Sender</div>
+                    <div class="card-body">
+                      <p class="card-text"  >
+                        <b>Bank Code :</b> {{ content.srcBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ content.srcAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ content.srcAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name :</b>{{ content.srcAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="card border-secondary mb-3"
+                    style="max-width: 20rem"
+                  >
+                    <div class="card-header">Receiver</div>
+                    <div class="card-body">
+                      <p class="card-text">
+                        <b>Bank Code :</b> {{ content.destBankCode }}
+                      </p>
+                      <p class="card-text">
+                        <b>Account # :</b> {{ content.destAccNo }}
+                      </p>
+                      <p class="card-text">
+                        <b>Currency :</b> {{ content.destAccCcy }}
+                      </p>
+                      <p class="card-text">
+                        <b>Name:</b>{{ content.destAccName }}
+                      </p>
+                    </div>
+                  </div>
+                  </div>
+              </div>
+            </p-dialog>
+
+        </span>
+    </td>
+</tr>
+ </ng-template>
+</p-table>
+
+<p-paginator
+  [rows]="pageSize"
+  [totalRecords]="totalRecords"
+  [first]="page * pageSize"
+  (onPageChange)="onPageChange($event)"
+>
+</p-paginator>
+
+<!-- <app-footer ></app-footer> -->
+
+
+
+
+
+
+
+
+
+
+
+
+

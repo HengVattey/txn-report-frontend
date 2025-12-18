@@ -1,0 +1,42 @@
+
+<div class="card flex justify-center">
+    <p-drawer [(visible)]="visible" [closable]="false">
+        <ng-template #header>
+            <div class="flex items-center gap-2">
+                <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+                <span class="font-bold">Amy Elsner</span>
+            </div>
+        </ng-template>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+            consequat.
+        </p>
+        <ng-template #footer>
+            <div class="flex items-center gap-2">
+                <button pButton label="Account" icon="pi pi-user" class="w-full" outlined></button>
+                <button  pButton label="Logout" icon="pi pi-sign-out" class="w-full" severity="danger" text></button>
+            </div>
+        </ng-template>
+    </p-drawer>
+    <button pButton (click)="visible = true" icon="pi pi-plus"></button>
+
+</div>
+
+
+
+
+
+
+
+<!-- <div class="container-fluid" >
+<div class="imgage"> 
+<img class="img-fluid cusImage" src="../../assets/logo.png" alt="logo">
+</div>
+<p-confirmdialog />
+<button pButton 
+    type="button" 
+    class="p-button-sm  btn btn-cus btn-sm text-white mt-1" (click)="confirmLogout($event)">
+<i class=" pi pi-sign-out" ></i>
+</button>
+</div> -->
+

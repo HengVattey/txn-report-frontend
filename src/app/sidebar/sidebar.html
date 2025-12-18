@@ -1,0 +1,47 @@
+<div class=" flex justify-center">
+    <p-drawer #drawerRef [(visible)]="visible" [closable]="false">
+        <ng-template #header>
+            <div class="flex items-center gap-3">
+           <!-- <span> </span> <img src="../../assets/logo.png" class="img-fluid w-75" alt="logo"> -->
+                <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png" shape="circle" />
+                
+                 <span class="font-bold" *ngIf="authService.isLoggedIn()">Hello {{getUserName()}} </span>
+
+
+                <!-- <span>  <p-button type="button" (click)="closeCallback($event)" icon="pi pi-bars" rounded="true" outlined="true" styleClass="h-8 w-8"></p-button> </span> -->
+            <span class=""> <button  [style]="{'margin-left': '50px'}"  (click)="closeCallback($event)"  class="pi pi-bars   btn  text-white "  style="background-color:rgb(46, 58, 193);"  >   </button></span>
+            </div>
+        </ng-template>
+          <ul class="list-none p-0 m-0 overflow-hidden">
+             <li>
+                    <a pRipple  routerLink="home" routerLinkActive="active" class="text-decoration-none flex items-center cursor-pointer p-2 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                    <i class="pi pi-home mr-2 mt-1"></i>
+                    <span class="font-medium">Home</span>
+                    </a>
+            </li>
+            <li>
+                    <a pRipple   routerLink="transaction-report" routerLinkActive="active" class="text-decoration-none flex items-center cursor-pointer p-2 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                    <i class="pi pi-chart-line mr-2 mt-1"></i>
+                    <span class="font-medium">Transaction Report</span>
+                    </a>
+            </li>
+              <li>
+                    <a routerLink="merchant"  routerLinkActive="active" class="text-decoration-none flex items-center cursor-pointer p-2 rounded-border text-surface-700 dark:text-surface-100 hover:bg-surface-100 dark:hover:bg-surface-700 duration-150 transition-colors p-ripple">
+                    <i class="pi pi-bookmark mr-2 mt-1"></i>
+                    <span class="font-medium"> Merchant</span>
+                    </a>
+             </li>
+          </ul> 
+                         
+        <ng-template #footer>
+            <div class="flex items-center gap-2">
+                <button pButton label="Account" icon="pi pi-user" class="w-full" outlined></button>
+                <button  (click)="isLogOut()" pButton label="Logout" icon="pi pi-sign-out" class="w-full" severity="danger" text></button>
+            </div>
+        </ng-template>
+    </p-drawer>
+         <button   (click)="visible=true"  class="pi pi-bars   btn  text-white m-3"  style="background-color:rgb(46, 58, 193);"  >   </button>
+</div>
+
+<!-- <app-sidebar ></app-sidebar> -->
+
